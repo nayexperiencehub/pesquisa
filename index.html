@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NAY Experience Hub</title>
+</head>
+<body style="text-align:center; font-family: Arial; margin-top:100px;">
+
+<h1>Você pagaria a mais por essa experiência no salão?</h1>
+
+<button onclick="enviar('Sim')">👍 Sim</button>
+<button onclick="enviar('Não')">👎 Não</button>
+
+<script>
+function enviar(resposta) {
+  fetch("https://script.google.com/macros/s/AKfycbzCYqevLM1S_8TghfaC2KU4myI8KOilGKgDuID5aLC1Gt_6K9KU_sFUqz_fqO5kwPdt8A/exec", {
+    method: "POST",
+    body: JSON.stringify({ resposta: resposta })
+  })
+  .then(() => alert("Resposta enviada!"))
+  .catch(() => alert("Erro ao enviar"));
+}
+</script>
+
+</body>
+</html>
